@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hábitos Diarios | Nexus</title>
+  <style>
+    :root {
+      --bg-deep: #05050a;
+      --bg-card: rgba(15, 15, 25, 0.75);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --neon-cyan: #00f3ff;
+      --neon-magenta: #ff007f;
+      --neon-violet: #9d00ff;
+      --text-main: #e0e0e6;
+      --text-muted: #8a8a9e;
+      --gradient-holo: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: var(--bg-deep); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 2rem; text-align: center; border-bottom: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); backdrop-filter: blur(10px); }
+    h1 { font-size: 2.2rem; background: var(--gradient-holo); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.subtitle { color: var(--text-muted); margin-top: 0.4rem; }
+    main { flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .app-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 2rem; backdrop-filter: blur(12px); }
+    form { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    input { flex: 1; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.75rem 1rem; border-radius: 8px; outline: none; transition: 0.3s; }
+    input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.3); }
+    button { background: var(--gradient-holo); border: none; color: white; font-weight: bold; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+    button:hover { opacity: 0.9; box-shadow: 0 0 15px rgba(157, 0, 255, 0.5); }
+    ul { list-style: none; }
+    .habit-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border-color); }
+    .habit-text { font-size: 1.05rem; }
+    .btn-action-group { display: flex; gap: 0.5rem; }
+    .btn-complete { background: rgba(0, 243, 255, 0.1); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 6px; }
+    .btn-complete:hover { background: var(--neon-cyan); color: var(--bg-deep); box-shadow: 0 0 10px rgba(0,243,255,0.5); }
+    .btn-delete { background: rgba(255, 0, 127, 0.1); border: 1px solid var(--neon-magenta); color: var(--neon-magenta); padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 6px; }
+    .btn-delete:hover { background: var(--neon-magenta); color: white; box-shadow: 0 0 10px rgba(255,0,127,0.5); }
+    .back-container { margin-top: 2.5rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+    .back-link { display: inline-block; color: var(--neon-cyan); text-decoration: none; font-weight: 600; letter-spacing: 1px; padding: 0.75rem 1.5rem; border: 1px solid var(--neon-cyan); border-radius: 8px; transition: 0.3s; background: rgba(0, 243, 255, 0.05); }
+    .back-link:hover { background: var(--neon-cyan); color: var(--bg-deep); box-shadow: 0 0 20px rgba(0, 243, 255, 0.5); }
+    footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GESTIÓN DE HÁBITOS</h1>
+    <p class="subtitle">Construye consistencia holográfica día tras día</p>
+  </header>
+  <main>
+    <div class="app-container">
+      <form id="habit-form">
+        <input type="text" id="habit-input" placeholder="Nuevo hábito (ej. Lectura cuántica 30 min)..." required>
+        <button type="submit">Agregar</button>
+      </form>
+      <ul id="habit-list"></ul>
+    </div>
+    <div class="back-container">
+      <a href="index.html" class="back-link">Volver a la página principal</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 Nexus Core.</p>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const habitForm = document.getElementById('habit-form');
+      const habitInput = document.getElementById('habit-input');
+      const habitList = document.getElementById('habit-list');
+
+      loadHabits();
+
+      habitForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = habitInput.value.trim();
+        if (!text) return;
+        addHabitElement(text, false);
+        saveHabits();
+        habitInput.value = '';
+      });
+
+      function addHabitElement(text, completed) {
+        const li = document.createElement('li');
+        li.className = 'habit-item';
+
+        const span = document.createElement('span');
+        span.className = 'habit-text';
+        span.textContent = text;
+        if (completed) {
+          span.style.textDecoration = 'line-through';
+          span.style.opacity = '0.5';
+        }
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'btn-action-group';
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'btn-complete';
+        checkBtn.textContent = completed ? 'Desmarcar' : 'Completar';
+        checkBtn.onclick = () => {
+          if (span.style.textDecoration === 'line-through') {
+            span.style.textDecoration = 'none';
+            span.style.opacity = '1';
+            checkBtn.textContent = 'Completar';
+          } else {
+            span.style.textDecoration = 'line-through';
+            span.style.opacity = '0.5';
+            checkBtn.textContent = 'Desmarcar';
+          }
+          saveHabits();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-delete';
+        delBtn.textContent = 'X';
+        delBtn.onclick = () => {
+          li.remove();
+          saveHabits();
+        };
+
+        btnGroup.appendChild(checkBtn);
+        btnGroup.appendChild(delBtn);
+        li.appendChild(span);
+        li.appendChild(btnGroup);
+        habitList.appendChild(li);
+      }
+
+      function saveHabits() {
+        const habits = [];
+        habitList.querySelectorAll('.habit-item').forEach(item => {
+          habits.push({
+            text: item.querySelector('.habit-text').textContent,
+            completed: item.querySelector('.habit-text').style.textDecoration === 'line-through'
+          });
+        });
+        localStorage.setItem('holo_habits', JSON.stringify(habits));
+      }
+
+      function loadHabits() {
+        const habits = JSON.parse(localStorage.getItem('holo_habits')) || [];
+        habits.forEach(h => addHabitElement(h.text, h.completed));
+      }
+    });
+  </script>
+</body>
+</html>

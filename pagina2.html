@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporizador Pomodoro | Nexus</title>
+  <style>
+    :root {
+      --bg-deep: #05050a;
+      --bg-card: rgba(15, 15, 25, 0.75);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --neon-cyan: #00f3ff;
+      --neon-magenta: #ff007f;
+      --neon-violet: #9d00ff;
+      --text-main: #e0e0e6;
+      --text-muted: #8a8a9e;
+      --gradient-holo: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: var(--bg-deep); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 2rem; text-align: center; border-bottom: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); backdrop-filter: blur(10px); }
+    h1 { font-size: 2.2rem; background: var(--gradient-holo); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.subtitle { color: var(--text-muted); margin-top: 0.4rem; }
+    main { flex: 1; max-width: 800px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .app-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 3rem 2rem; backdrop-filter: blur(12px); text-align: center; }
+    #timer-display { font-size: 6rem; font-weight: bold; background: var(--gradient-holo); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 1.5rem 0; letter-spacing: 3px; }
+    .timer-controls { display: flex; justify-content: center; gap: 1rem; }
+    button { background: var(--gradient-holo); border: none; color: white; font-weight: bold; padding: 1rem 2.5rem; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+    button:hover { opacity: 0.9; box-shadow: 0 0 15px rgba(157, 0, 255, 0.5); }
+    .btn-secondary { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-main); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+    .back-container { margin-top: 2.5rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+    .back-link { display: inline-block; color: var(--neon-cyan); text-decoration: none; font-weight: 600; letter-spacing: 1px; padding: 0.75rem 1.5rem; border: 1px solid var(--neon-cyan); border-radius: 8px; transition: 0.3s; background: rgba(0, 243, 255, 0.05); }
+    .back-link:hover { background: var(--neon-cyan); color: var(--bg-deep); box-shadow: 0 0 20px rgba(0, 243, 255, 0.5); }
+    footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TEMPORIZADOR POMODORO</h1>
+    <p class="subtitle">Enfoque absoluto y sincronización temporal prismática</p>
+  </header>
+  <main>
+    <div class="app-container">
+      <div id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="start-timer">Iniciar</button>
+        <button id="reset-timer" class="btn-secondary">Reiniciar</button>
+      </div>
+    </div>
+    <div class="back-container">
+      <a href="index.html" class="back-link">Volver a la página principal</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 Nexus Core.</p>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const timerDisplay = document.getElementById('timer-display');
+      const startTimerBtn = document.getElementById('start-timer');
+      const resetTimerBtn = document.getElementById('reset-timer');
+      
+      let timerInterval;
+      let timeLeft = 25 * 60;
+      let isRunning = false;
+
+      function updateDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      }
+
+      startTimerBtn.addEventListener('click', () => {
+        if (!isRunning) {
+          isRunning = true;
+          startTimerBtn.textContent = 'Pausar';
+          timerInterval = setInterval(() => {
+            if (timeLeft > 0) {
+              timeLeft--;
+              updateDisplay();
+            } else {
+              clearInterval(timerInterval);
+              alert('¡Ciclo Pomodoro completado con éxito!');
+              isRunning = false;
+              startTimerBtn.textContent = 'Iniciar';
+              timeLeft = 25 * 60;
+              updateDisplay();
+            }
+          }, 1000);
+        } else {
+          clearInterval(timerInterval);
+          isRunning = false;
+          startTimerBtn.textContent = 'Iniciar';
+        }
+      });
+
+      resetTimerBtn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        isRunning = false;
+        timeLeft = 25 * 60;
+        updateDisplay();
+        startTimerBtn.textContent = 'Iniciar';
+      });
+
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>

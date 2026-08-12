@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca tu mejor versión</title>
+  <style>
+    :root {
+      --bg-deep: #05050a;
+      --bg-card: rgba(15, 15, 25, 0.75);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --neon-cyan: #00f3ff;
+      --neon-magenta: #ff007f;
+      --neon-violet: #9d00ff;
+      --text-main: #e0e0e6;
+      --text-muted: #8a8a9e;
+      --gradient-holo: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(157, 0, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.08) 0%, transparent 40%);
+    }
+
+    header {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(5, 5, 10, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      background: var(--gradient-holo);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(157, 0, 255, 0.3);
+      letter-spacing: 2px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    p.sub-subtitle {
+      color: var(--neon-cyan);
+      margin-top: 0.3rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .holo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-decoration: none;
+      color: var(--text-main);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .holo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      transition: 0.5s;
+    }
+
+    .holo-card:hover::before {
+      left: 100%;
+    }
+
+    .holo-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 35px -10px rgba(0, 243, 255, 0.3);
+    }
+
+    .holo-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      background: var(--gradient-holo);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .holo-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+      background: rgba(5, 5, 10, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Busca tu mejor versión</h1>
+    <p class="subtitle">Gestor de hábitos y productividad</p>
+    <p class="sub-subtitle">¿No quieres ser gorda? sigue estos pasos</p>
+  </header>
+  <main>
+    <div class="card-grid">
+      <a href="pagina1.html" class="holo-card">
+        <h3>Hábitos Diarios</h3>
+        <p>Monitorea y consolida tus rutinas diarias con seguimiento visual y persistente.</p>
+      </a>
+      <a href="pagina2.html" class="holo-card">
+        <h3>Temporizador Pomodoro</h3>
+        <p>Optimiza tu concentración mediante bloques de tiempo cronometrados e iridiscentes.</p>
+      </a>
+      <a href="pagina3.html" class="holo-card">
+        <h3>Lista de Tareas</h3>
+        <p>Organiza tus metas operativas a corto plazo con un gestor dinámico de tareas.</p>
+      </a>
+      <a href="pagina4.html" class="holo-card">
+        <h3>Estadísticas</h3>
+        <p>Visualiza métricas globales en tiempo real sobre tu rendimiento y avance productivo.</p>
+      </a>
+      <a href="pagina5.html" class="holo-card">
+        <h3>Bloc de Notas</h3>
+        <p>Captura ideas rápidas e inspiración al instante con guardado automático local.</p>
+      </a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 Nexus Core. Todos los derechos reservados.</p>
+  </footer>
+  <script>
+    console.log("Nexus Dashboard Operativo.");
+  </script>
+</body>
+</html>

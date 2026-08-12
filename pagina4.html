@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas | Nexus</title>
+  <style>
+    :root {
+      --bg-deep: #05050a;
+      --bg-card: rgba(15, 15, 25, 0.75);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --neon-cyan: #00f3ff;
+      --neon-magenta: #ff007f;
+      --neon-violet: #9d00ff;
+      --text-main: #e0e0e6;
+      --text-muted: #8a8a9e;
+      --gradient-holo: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: var(--bg-deep); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 2rem; text-align: center; border-bottom: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); backdrop-filter: blur(10px); }
+    h1 { font-size: 2.2rem; background: var(--gradient-holo); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.subtitle { color: var(--text-muted); margin-top: 0.4rem; }
+    main { flex: 1; max-width: 900px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .app-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 2.5rem; backdrop-filter: blur(12px); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; text-align: center; }
+    .stat-card { background: rgba(0,0,0,0.4); padding: 2rem 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); transition: 0.3s; }
+    .stat-card:hover { border-color: var(--neon-violet); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(157,0,255,0.2); }
+    .stat-number { font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem; background: var(--gradient-holo); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { color: var(--text-muted); font-size: 1rem; }
+    .back-container { margin-top: 2.5rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+    .back-link { display: inline-block; color: var(--neon-cyan); text-decoration: none; font-weight: 600; letter-spacing: 1px; padding: 0.75rem 1.5rem; border: 1px solid var(--neon-cyan); border-radius: 8px; transition: 0.3s; background: rgba(0, 243, 255, 0.05); }
+    .back-link:hover { background: var(--neon-cyan); color: var(--bg-deep); box-shadow: 0 0 20px rgba(0, 243, 255, 0.5); }
+    footer { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); background: rgba(5, 5, 10, 0.5); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ESTADÍSTICAS DE PRODUCTIVIDAD</h1>
+    <p class="subtitle">Análisis métrico de tu rendimiento actual basado en registros locales</p>
+  </header>
+  <main>
+    <div class="app-container">
+      <div class="stats-grid" id="stats-grid">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+    <div class="back-container">
+      <a href="index.html" class="back-link">Volver a la página principal</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 Nexus Core.</p>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const statsGrid = document.getElementById('stats-grid');
+      
+      const habits = JSON.parse(localStorage.getItem('holo_habits')) || [];
+      const tasks = JSON.parse(localStorage.getItem('holo_tasks')) || [];
+      
+      const completedHabits = habits.filter(h => h.completed).length;
+
+      statsGrid.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-number">${habits.length}</div>
+          <div class="stat-label">Hábitos Totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">${completedHabits}</div>
+          <div class="stat-label">Hábitos Completados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">${tasks.length}</div>
+          <div class="stat-label">Tareas Pendientes</div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
